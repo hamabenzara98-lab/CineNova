@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineNova</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#090b12;color:white;
+font-family:Arial,sans-serif;
+}
+header{
+padding:22px 18px;background:#101522;
+font-size:27px;font-weight:bold;
+color:#6c8cff;
+}
+.search{padding:15px}
+input{
+width:100%;padding:14px;border-radius:12px;
+background:#171d2b;border:1px solid #30384c;
+color:white;font-size:16px;
+}
+h3{padding:0 18px}
+.grid{
+display:grid;grid-template-columns:1fr 1fr;
+gap:14px;padding:15px;
+}
+.movie{
+background:#151b29;border-radius:12px;
+overflow:hidden;
+}
+.poster{
+height:190px;background:linear-gradient(145deg,#272f4a,#101522);
+display:flex;align-items:center;justify-content:center;
+font-size:48px;color:#8299ff;
+}
+.info{padding:12px}
+.info button{
+background:#586fff;color:white;border:0;
+padding:10px;border-radius:8px;width:100%;
+}
+nav{
+position:fixed;bottom:0;width:100%;
+background:#101522;padding:18px;
+display:flex;justify-content:space-around;
+}
+</style>
+</head>
+<body>
+
+<header>🎬 CineNova</header>
+
+<div class="search">
+<input id="search" placeholder="ابحث عن فيلم..." oninput="filter()">
+</div>
+
+<h3>🔥 أفلام مميزة</h3>
+
+<div class="grid" id="movies">
+
+<div class="movie">
+<div class="poster">🎬</div>
+<div class="info">
+<b>Movie One</b>
+<p>أكشن | 2026</p>
+<button onclick="play('https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4')">مشاهدة</button>
+</div>
+</div>
+
+<div class="movie">
+<div class="poster">🍿</div>
+<div class="info">
+<b>Movie Two</b>
+<p>مغامرة | 2026</p>
+<button onclick="play('https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4')">مشاهدة</button>
+</div>
+</div>
+
+</div>
+
+<div id="player" style="display:none;padding:15px">
+<video id="video" controls width="100%"></video>
+<button onclick="closePlayer()">رجوع</button>
+</div>
+
+<nav>
+<span>🏠 الرئيسية</span>
+<span>🎞️ الأفلام</span>
+<span>⭐ المفضلة</span>
+</nav>
+
+<script>
+function play(url){
+document.getElementById('player').style.display='block';
+document.getElementById('video').src=url;
+document.getElementById('video').play();
+}
+function closePlayer(){
+document.getElementById('video').pause();
+document.getElementById('player').style.display='none';
+}
+function filter(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.movie').forEach(m=>{
+m.style.display=m.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+
+</body>
+</html>
